@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>READ BEFORE FLIGHT</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --bg:#E9E2D0; --pp:#F6F0DF; --ink:#201B12; --ink2:#6B6250;
+    --acc:#A8231E; --gold:#F2B417; --rule:#C4B99E;
+    --serif:"Bodoni 72","Didot","Playfair Display",Georgia,"Times New Roman",serif;
+    --type:"American Typewriter","Courier New",Courier,monospace;
+    --mod:"Avenir Next","Helvetica Neue",Helvetica,system-ui,sans-serif;
+    --head:var(--serif);
+    color-scheme: light;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:auto}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:var(--type); font-size:16px; line-height:1.6;
+    overflow-x:hidden;
+  }
+  body.era-modern{--head:var(--mod)}
+  ::selection{background:var(--acc);color:var(--bg)}
+  a{color:inherit}
+  button{font:inherit;color:inherit;cursor:pointer}
+
+  /* halftone + grain overlay, fades out with time */
+  #halftone{
+    position:fixed;inset:0;pointer-events:none;z-index:5;
+    background-image:radial-gradient(circle at 1px 1px, rgba(32,27,18,.14) 1px, transparent 1.6px);
+    background-size:5px 5px; opacity:.5; mix-blend-mode:multiply;
+  }
+  #vignette{
+    position:fixed;inset:0;pointer-events:none;z-index:4;opacity:0;
+    background:radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(0,0,10,.55) 130%);
+  }
+
+  /* flight-path progress bar */
+  #flight{
+    position:fixed;top:0;left:0;height:3px;width:0%;z-index:50;
+    background:linear-gradient(90deg,var(--acc),var(--gold));
+  }
+
+  .wrap{max-width:980px;margin:0 auto;padding:0 22px}
+  .measure{max-width:62ch}
+
+  /* ============ HERO ============ */
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:6vh 0 10vh;position:relative}
+  .masthead{
+    font-family:var(--type);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+    display:flex;justify-content:space-between;gap:1em;flex-wrap:wrap;
+    border-top:3px double var(--ink);border-bottom:1px solid var(--ink);
+    padding:.5em 0;color:var(--ink2);
+  }
+  .kicker{font-family:var(--type);font-size:.8rem;letter-spacing:.3em;text-transform:uppercase;color:var(--acc);margin:2.2rem 0 .8rem}
+  h1.big{
+    font-family:var(--head);font-weight:800;line-height:.95;text-wrap:balance;
+    font-size:clamp(3rem,10.5vw,7.4rem);letter-spacing:-.01em;
+  }
+  .clock{
+    margin-top:1.6rem;font-family:var(--type);font-size:clamp(.95rem,2.4vw,1.25rem);
+    color:var(--ink2);font-variant-numeric:tabular-nums;
+  }
+  .clock b{color:var(--acc);font-weight:700}
+  .stand{margin-top:1.8rem;font-size:1.02rem;max-width:58ch}
+  .stand em{font-style:italic}
+  .sig{margin-top:1rem;color:var(--ink2)}
+  .cue{
+    position:absolute;bottom:3.5vh;left:0;right:0;text-align:center;
+    font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ink2);
+    animation:bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+  /* ============ TIME TUNNEL ============ */
+  #tunnel{height:980vh;position:relative}
+  .stage{
+    position:sticky;top:0;height:100svh;display:flex;flex-direction:column;
+    justify-content:center;overflow:hidden;padding:1.2rem 0;
+  }
+  .stage-inner{width:100%;max-width:980px;margin:0 auto;padding:0 22px}
+  .era-line{
+    display:flex;justify-content:space-between;align-items:baseline;gap:1em;
+    border-bottom:1px solid var(--rule);padding-bottom:.6rem;
+    font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ink2);
+  }
+  .era-line .era-name{color:var(--acc);font-weight:700}
+  .year-row{display:flex;align-items:flex-start;gap:3vw;margin-top:.9rem;flex-wrap:wrap}
+  #yearBig{
+    font-family:var(--head);font-weight:800;
+    font-size:clamp(3.6rem,11.5vw,8.5rem);line-height:.9;letter-spacing:-.02em;
+    font-variant-numeric:tabular-nums;
+  }
+  .headline-slot{flex:1;min-width:min(40ch,100%);padding-top:.4rem}
+  #mHead{
+    font-family:var(--head);font-weight:800;line-height:1.04;text-wrap:balance;
+    font-size:clamp(1.5rem,3.6vw,2.5rem);
+  }
+  #mSub{margin-top:.7rem;font-size:.95rem;color:var(--ink2);max-width:52ch}
+  .flash{animation:flashin .45s ease-out}
+  @keyframes flashin{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+  .stat-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);
+    border:1px solid var(--rule);margin-top:1.4rem;
+  }
+  .stat{background:var(--pp);padding:.8rem 1rem}
+  .stat .v{font-family:var(--head);font-weight:800;font-size:clamp(1.05rem,2.6vw,1.7rem);font-variant-numeric:tabular-nums;line-height:1.1}
+  .stat .l{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);margin-top:.3rem}
+  .rail{margin-top:1.6rem;margin-bottom:.4rem;position:relative;height:42px}
+  .rail-line{position:absolute;left:0;right:0;top:10px;height:1px;background:var(--rule)}
+  .tick{
+    position:absolute;top:0;transform:translateX(-50%);
+    background:none;border:none;padding:14px 4px 0;
+    font-size:.62rem;letter-spacing:.08em;color:var(--ink2);font-family:var(--type);
+  }
+  .tick::before{content:"";position:absolute;top:5px;left:50%;width:1px;height:10px;background:var(--ink2)}
+  .tick:hover{color:var(--acc)}
+  #railDot{
+    position:absolute;top:6px;width:9px;height:9px;border-radius:50%;
+    background:var(--acc);transform:translateX(-50%);
+    box-shadow:0 0 0 3px color-mix(in srgb, var(--acc) 25%, transparent);
+  }
+
+  /* ============ SECTIONS ============ */
+  section.brief{padding:14vh 0}
+  .slug{
+    display:flex;align-items:baseline;gap:1.2em;flex-wrap:wrap;
+    border-top:3px double var(--ink);border-bottom:1px solid var(--rule);
+    padding:.7rem 0;margin-bottom:3rem;
+    font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;
+  }
+  .slug .no{color:var(--acc);font-weight:700}
+  .slug .t{color:var(--ink2)}
+  h2.sec{
+    font-family:var(--head);font-weight:800;line-height:1;text-wrap:balance;
+    font-size:clamp(2.2rem,6vw,4.2rem);margin-bottom:1.4rem;
+  }
+  .lede{font-size:1.05rem;max-width:60ch;color:var(--ink)}
+  .lede + .lede{margin-top:1em}
+  .note2{color:var(--ink2);font-size:.9rem}
+  .diamond{color:var(--acc)}
+
+  /* stat tiles (today) */
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:2.6rem}
+  .tile{background:var(--pp);border:1px solid var(--rule);padding:1.1rem 1.2rem}
+  .tile .v{font-family:var(--head);font-weight:800;font-size:clamp(1.5rem,3vw,2.1rem);font-variant-numeric:tabular-nums;line-height:1.1;letter-spacing:-.01em}
+  .tile .l{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);margin-top:.45rem}
+  .tile .n{font-size:.8rem;color:var(--ink2);margin-top:.5rem;line-height:1.45}
+  .tile.hot .v{color:var(--acc)}
+  .tile.sun .v{color:var(--gold)}
+
+  /* fact rows (good/bad news) */
+  .facts{margin-top:2.4rem;border-top:1px solid var(--rule)}
+  .fact{display:grid;grid-template-columns:minmax(120px,220px) 1fr;gap:1.4rem;padding:1.15rem 0;border-bottom:1px solid var(--rule)}
+  .fact .num{font-family:var(--head);font-weight:800;font-size:clamp(1.2rem,2.6vw,1.7rem);line-height:1.15;font-variant-numeric:tabular-nums}
+  .fact .txt{font-size:.95rem;max-width:58ch}
+  .fact .txt b{font-weight:700}
+  .good .num{color:var(--gold)}
+  .bad .num{color:var(--acc)}
+
+  /* charts */
+  .chartbox{background:var(--pp);border:1px solid var(--rule);padding:1.2rem 1.2rem 1rem;margin-top:2.4rem;position:relative}
+  .chartbox h3{font-family:var(--type);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;font-weight:400;margin-bottom:.2rem}
+  .chartbox .src{font-size:.68rem;color:var(--ink2);margin-top:.4rem}
+  .chartbox svg{display:block;width:100%;height:auto}
+  .tip{
+    position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);
+    font-size:.72rem;padding:.35em .6em;white-space:nowrap;transform:translate(-50%,-130%);
+    opacity:0;transition:opacity .12s;font-variant-numeric:tabular-nums;z-index:3;
+  }
+
+  /* glossary flip cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:2.6rem}
+  .fcard{perspective:1100px;background:none;border:none;text-align:left;height:230px;padding:0}
+  .fcard .inner{
+    display:block;position:relative;width:100%;height:100%;
+    transition:transform .55s cubic-bezier(.2,.7,.25,1);transform-style:preserve-3d;
+  }
+  .fcard[aria-pressed="true"] .inner{transform:rotateY(180deg)}
+  .face{
+    position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    border:1px solid var(--rule);background:var(--pp);padding:1rem 1.1rem;
+    display:flex;flex-direction:column;overflow:hidden;
+  }
+  .face.back{transform:rotateY(180deg);background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .face .term{font-family:var(--head);font-weight:800;font-size:1.25rem;line-height:1.1}
+  .face .tag{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-bottom:.55rem}
+  .face.back .tag{color:var(--gold)}
+  .face p{font-size:.82rem;line-height:1.5;margin-top:.6rem}
+  .face .flipcue{margin-top:auto;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);padding-top:.5rem}
+  .face.back .flipcue{color:color-mix(in srgb, var(--bg) 60%, transparent)}
+  .fcard:focus-visible .inner{outline:2px solid var(--acc);outline-offset:3px}
+
+  /* the line */
+  .rules{margin-top:2.6rem;border:1px solid var(--rule);background:var(--pp)}
+  .rule-row{display:grid;grid-template-columns:64px 1fr;gap:1rem;padding:1.2rem 1.3rem;border-bottom:1px solid var(--rule)}
+  .rule-row:last-child{border-bottom:none}
+  .rule-row .rn{font-family:var(--head);font-weight:800;font-size:1.6rem;color:var(--acc);line-height:1}
+  .rule-row h3{font-family:var(--head);font-weight:800;font-size:1.1rem;margin-bottom:.25rem}
+  .rule-row p{font-size:.9rem;color:var(--ink2);max-width:56ch}
+  .aside{
+    margin-top:2.4rem;border-left:3px solid var(--gold);padding:1rem 1.4rem;background:var(--pp);
+    font-size:.92rem;max-width:64ch;
+  }
+  .aside b{font-weight:700}
+
+  /* dilemmas */
+  .dilemmas{margin-top:3rem;display:grid;gap:16px}
+  .dil{border:1px solid var(--rule);background:var(--pp);padding:1.3rem 1.4rem}
+  .dil .dq{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--acc);margin-bottom:.5rem}
+  .dil .scen{font-family:var(--head);font-weight:800;font-size:1.2rem;line-height:1.25;text-wrap:balance;max-width:56ch}
+  .dil .opts{display:flex;gap:10px;margin-top:1.1rem;flex-wrap:wrap}
+  .opt{
+    border:1px solid var(--ink);background:none;padding:.6em 1em;font-size:.82rem;
+    letter-spacing:.03em;transition:background .15s,color .15s;
+  }
+  .opt:hover{background:var(--ink);color:var(--bg)}
+  .dil.answered .opt{opacity:.45;pointer-events:none}
+  .dil.answered .opt.chosen{opacity:1;background:var(--ink);color:var(--bg)}
+  .verdict{display:none;margin-top:1.1rem;border-top:1px dashed var(--rule);padding-top:1rem;font-size:.9rem;max-width:58ch}
+  .verdict .vtag{font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.3rem}
+  .dil.answered .verdict{display:block;animation:flashin .35s ease-out}
+  .redo{background:none;border:none;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);text-decoration:underline;margin-top:.7rem;padding:0}
+  #calDone{display:none;margin-top:1.6rem;font-size:.9rem;color:var(--gold)}
+
+  /* the week */
+  .weekhead{display:flex;align-items:center;gap:1.6rem;flex-wrap:wrap;margin-top:2.4rem}
+  .ringbox{position:relative;width:92px;height:92px;flex:none}
+  .ringbox svg{transform:rotate(-90deg)}
+  .ringbox .rc{fill:none;stroke:var(--rule);stroke-width:6}
+  .ringbox .rp{fill:none;stroke:var(--gold);stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset .4s}
+  .ringbox .rt{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-family:var(--head);font-weight:800;font-size:1.05rem;font-variant-numeric:tabular-nums;
+  }
+  .weekhead p{font-size:.9rem;color:var(--ink2);max-width:46ch}
+  .days{display:grid;gap:16px;margin-top:2.2rem}
+  .day{border:1px solid var(--rule);background:var(--pp)}
+  .day header{
+    display:flex;align-items:baseline;gap:1rem;padding:1.1rem 1.3rem .6rem;flex-wrap:wrap;
+  }
+  .day .dn{font-family:var(--type);font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:var(--acc)}
+  .day h3{font-family:var(--head);font-weight:800;font-size:clamp(1.3rem,3vw,1.7rem)}
+  .day .dl{padding:0 1.3rem .4rem;font-size:.88rem;color:var(--ink2);font-style:italic}
+  .objs{padding:.4rem 1.3rem .6rem;display:grid;gap:2px}
+  .obj{display:grid;grid-template-columns:22px 1fr;gap:.8rem;align-items:start;padding:.55rem 0;border-top:1px dashed var(--rule)}
+  .obj input{width:17px;height:17px;margin-top:3px;accent-color:var(--acc)}
+  .obj label{font-size:.9rem;line-height:1.5;cursor:pointer;max-width:66ch}
+  .obj input:checked + label{color:var(--ink2);text-decoration:line-through;text-decoration-color:var(--acc);text-decoration-thickness:1.5px}
+  .leave{
+    margin:0 1.3rem 1.2rem;border-left:3px solid var(--acc);padding:.55rem 1rem;
+    font-size:.82rem;color:var(--ink2);background:color-mix(in srgb, var(--acc) 6%, transparent);
+  }
+  .leave b{color:var(--acc);letter-spacing:.16em;font-size:.64rem;text-transform:uppercase;display:block;margin-bottom:.2rem}
+  #weekDone{display:none;margin-top:2rem;border:1px solid var(--gold);padding:1.2rem 1.4rem;font-size:.95rem;background:color-mix(in srgb, var(--gold) 8%, transparent)}
+  #weekDone b{color:var(--gold)}
+
+  /* day 8 */
+  #day8 .sec{max-width:20ch}
+  .notebox{margin-top:2.6rem;max-width:64ch}
+  .notebox label{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink2);display:block;margin-bottom:.6rem}
+  .notebox textarea{
+    width:100%;min-height:96px;background:var(--pp);border:1px solid var(--rule);
+    color:var(--ink);font-family:var(--type);font-size:1rem;line-height:1.6;padding:1rem;resize:vertical;
+  }
+  .notebox textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .notebox .hint{font-size:.7rem;color:var(--ink2);margin-top:.5rem}
+  .endrule{margin:4rem 0 0;border-top:3px double var(--rule);padding-top:1.4rem;font-size:.85rem;color:var(--ink2)}
+  .endrule p+p{margin-top:.8em}
+
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+
+  @media (max-width:720px){
+    .stat-grid{grid-template-columns:1fr 1fr}
+    .fact{grid-template-columns:1fr;gap:.4rem}
+    .year-row{gap:.6rem}
+    #tunnel{height:820vh}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .cue{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+
+<div id="flight"></div>
+<div id="vignette"></div>
+<div id="halftone"></div>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <div class="masthead">
+      <span>Metropolis · Special Edition</span>
+      <span>Printed once · One reader</span>
+      <span id="mastDate">September 2, 1945 → today</span>
+    </div>
+    <div class="kicker">For the reader who has been away ◆ read before flight</div>
+    <h1 class="big">You've been gone eighty&#8209;one years.</h1>
+    <div class="clock" aria-live="off">Gone exactly: <b id="clock">—</b></div>
+    <p class="stand">
+      This page is everything you need. The world will try to brief you with committees and
+      podiums; ignore them. <em>Scroll at reading speed and you'll cross eighty-one years before
+      your coffee cools.</em> Then it will tell you exactly what to do with your seven days —
+      and where the line is. It has not moved.
+    </p>
+    <p class="sig">— L.</p>
+  </div>
+  <div class="cue">▼ scroll — the years pass as you go — 1945 →</div>
+</header>
+
+<!-- ================= TIME TUNNEL ================= -->
+<div id="tunnel">
+  <div class="stage">
+    <div class="stage-inner">
+      <div class="era-line">
+        <span>Section I — The years you missed</span>
+        <span class="era-name" id="eraName">The Atomic Age</span>
+      </div>
+      <div class="year-row">
+        <div id="yearBig">1945</div>
+        <div class="headline-slot">
+          <div id="mHead">Two flashes end a world war</div>
+          <p id="mSub">Hiroshima and Nagasaki. The weapon works. Everyone saw it work.</p>
+        </div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat"><div class="v" id="sPop">2.3 billion</div><div class="l">People alive</div></div>
+        <div class="stat"><div class="v" id="sNations">51</div><div class="l">Nations in the UN</div></div>
+        <div class="stat"><div class="v" id="sNukes">2</div><div class="l">Nuclear warheads</div></div>
+        <div class="stat"><div class="v" id="sNet">—</div><div class="l">Humans online</div></div>
+      </div>
+      <div class="rail" id="rail">
+        <div class="rail-line"></div>
+        <div id="railDot"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= II. THIS MORNING ================= -->
+<section class="brief" id="today">
+  <div class="wrap">
+    <div class="slug"><span class="no">Section II</span><span class="t">Earth, this morning — <span id="todayDate"></span></span></div>
+    <h2 class="sec">The planet, at a glance, while you were reading.</h2>
+    <p class="lede measure">Here is the world you just landed on. One number is still moving —
+      it moves about twice a second, and it never stops. Everything else on this page exists
+      to protect it.</p>
+    <div class="tiles">
+      <div class="tile sun" style="grid-column:1/-1">
+        <div class="v" id="livePop">8,230,000,000</div>
+        <div class="l">Human beings, live count</div>
+        <div class="n">Rising by roughly two heartbeats a second. It was 2.3 billion when you left. They didn't just survive the bomb — they nearly quadrupled.</div>
+      </div>
+      <div class="tile"><div class="v" data-count="5.6" data-suffix="B">0</div><div class="l">People online</div><div class="n">Connected to one shared machine. See Section V.</div></div>
+      <div class="tile"><div class="v" data-count="193">0</div><div class="l">Nations</div><div class="n">There were 51 at the UN's founding. The empires folded.</div></div>
+      <div class="tile"><div class="v" data-count="1.3" data-suffix="M">0</div><div class="l">People in the air right now</div><div class="n">Ordinary passengers, mid-flight. Flying is a bus ticket now. Mind the corridors.</div></div>
+      <div class="tile"><div class="v" data-count="10">0</div><div class="l">Humans off-planet</div><div class="n">Living aboard two orbital stations. Yes — stations, plural. Wave on Day 3.</div></div>
+      <div class="tile hot"><div class="v" data-count="12100">0</div><div class="l">Nuclear warheads</div><div class="n">Nine nations hold the fire. Down from 70,000 — up from your era's two. Day 6.</div></div>
+      <div class="tile hot"><div class="v" data-count="122" data-suffix="M">0</div><div class="l">Displaced by war &amp; disaster</div><div class="n">More than any year since the war you left. Days 1, 2 and 4.</div></div>
+      <div class="tile hot"><div class="v" data-count="1.2" data-prefix="+" data-suffix="°C">0</div><div class="l">Warmer than when you left</div><div class="n">The one enemy you can't punch. Day 3 helps at the margins; the rest is theirs.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= III. GOOD NEWS ================= -->
+<section class="brief" id="good">
+  <div class="wrap">
+    <div class="slug"><span class="no">Section III</span><span class="t">What they did without you</span></div>
+    <h2 class="sec">Read this twice. They are not helpless.</h2>
+    <p class="lede measure">Before the wounds, the victories — because if you skip this part
+      you'll spend the week treating eight billion people like children, and you'll break
+      something no fist can fix.</p>
+    <div class="facts">
+      <div class="fact good"><div class="num">0 cases</div><div class="txt"><b>Smallpox — eradicated, 1980.</b> It killed 300 million people in your century alone. They hunted it across every continent with needles and index cards until it was extinct. The first evil humanity ever made extinct. No cape involved.</div></div>
+      <div class="fact good"><div class="num">1 in 4 → 1 in 27</div><div class="txt"><b>Children who die before age five.</b> When you left, a quarter of them didn't make it. Still too many — and also the largest rescue operation in the history of the species. Theirs.</div></div>
+      <div class="fact good"><div class="num">36% → 87%</div><div class="txt"><b>Adults who can read.</b> They taught four generations to read faster than they grew. This page assumes a literate planet; in 1945 it couldn't have.</div></div>
+      <div class="fact good"><div class="num">99.9% down</div><div class="txt"><b>Polio, nearly finished.</b> 350,000 cases a year in living memory; now a handful, in two countries. The wheelchair wards you remember are museums.</div></div>
+      <div class="fact good"><div class="num">1 sky, repaired</div><div class="txt"><b>The ozone layer is healing.</b> They tore a hole in the sky by accident, noticed, signed a treaty (Montreal, 1987), and reversed it. Planet-scale repair is possible when they agree. File that under hope, and under Day 6.</div></div>
+    </div>
+    <div class="chartbox" id="chartPoverty">
+      <h3>Share of humanity in extreme poverty</h3>
+      <div class="src">Roughly half the species when you left → about one person in twelve today. Est., long-run series.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= IV. BAD NEWS ================= -->
+<section class="brief" id="bad">
+  <div class="wrap">
+    <div class="slug"><span class="no">Section IV</span><span class="t">Where it still bleeds</span></div>
+    <h2 class="sec">Now the parts they'd rather you not see first.</h2>
+    <div class="facts">
+      <div class="fact bad"><div class="num">12,100</div><div class="txt"><b>Nuclear warheads, nine nations.</b> Your two-bomb world became a 70,000-bomb world, then talked itself down to twelve thousand — enough to end everything several times over. The full story is the chart below, and Day 6 is yours.</div></div>
+      <div class="fact bad"><div class="num">~50 million</div><div class="txt"><b>People in modern slavery.</b> Forced labor, forced marriage, debt bondage, trafficked children. It never ended; it rebranded. Day 5 exists because of this number.</div></div>
+      <div class="fact bad"><div class="num">733 million</div><div class="txt"><b>People facing hunger</b> — not for lack of food. The planet grows enough; it doesn't always let it through. Blockades, wars, broken roads. Day 2 is a delivery route.</div></div>
+      <div class="fact bad"><div class="num">122 million</div><div class="txt"><b>Displaced by war and disaster.</b> Wars burn today in Ukraine, Sudan, Myanmar, the Sahel, the Middle East. You will want to end them by force. Section VI explains why you won't.</div></div>
+      <div class="fact bad"><div class="num">+1.2 °C</div><div class="txt"><b>The heat.</b> The last few years were the hottest ever measured. It melts ice, moves seas, breeds the disasters Day 1 cleans up after. You can plug leaks and seal wells; you cannot punch a thermometer.</div></div>
+    </div>
+    <div class="chartbox" id="chartNukes">
+      <h3>Global nuclear warheads, 1945 → today</h3>
+      <div class="src">From your two, to seventy thousand, to twelve thousand — by treaty, not by miracle. Est., Federation of American Scientists.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= V. GLOSSARY ================= -->
+<section class="brief" id="glossary">
+  <div class="wrap">
+    <div class="slug"><span class="no">Section V</span><span class="t">Field glossary — tap a card to decode</span></div>
+    <h2 class="sec">The new machines, translated to 1945.</h2>
+    <p class="lede measure">Eight things that didn't exist when you left, each explained twice:
+      once in your terms, once in theirs. Tap to flip. Yes, tapping is how everything works now.</p>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<!-- ================= VI. THE LINE ================= -->
+<section class="brief" id="line">
+  <div class="wrap">
+    <div class="slug"><span class="no">Section VI</span><span class="t">The line — rules of engagement</span></div>
+    <h2 class="sec">No mercy. And no crossing.</h2>
+    <p class="lede measure">"No mercy for evil" means evil never sleeps soundly again — not that
+      it never wakes. Five rules. They were true in 1945. Eighty-one years of history, most of
+      it below on this very page, has only proven them.</p>
+    <div class="rules">
+      <div class="rule-row"><div class="rn">I</div><div><h3>You do not kill.</h3><p>Not the worst of them. The day you decide who dies, this planet has lost more than any warlord could ever take from it.</p></div></div>
+      <div class="rule-row"><div class="rn">II</div><div><h3>You do not rule.</h3><p>No thrones, no decrees, no "temporary" exceptions. You leave in a week. Kings don't.</p></div></div>
+      <div class="rule-row"><div class="rn">III</div><div><h3>You do only what only you can do.</h3><p>Every job you take from them teaches them to wait for you. They cured smallpox while you were away. Respect that.</p></div></div>
+      <div class="rule-row"><div class="rn">IV</div><div><h3>Evil gets no rest — and a trial.</h3><p>Relentless is allowed. Judge is not. You deliver them awake, alive, and on the record. The courtroom is the victory.</p></div></div>
+      <div class="rule-row"><div class="rn">V</div><div><h3>When in doubt, save the person in front of you.</h3><p>Doctrine is for planners. You're a rescuer. The tie always breaks toward the drowning.</p></div></div>
+    </div>
+    <div class="aside">
+      <b>Why restraint isn't weakness — one story.</b> September 26, 1983. Soviet screens showed
+      five American missiles inbound; protocol said retaliate. Lt. Col. Stanislav Petrov felt
+      something was wrong and reported a malfunction instead. It was sunlight glinting off
+      clouds. One man's refusal to act saved everyone you're about to meet. On this planet,
+      restraint already saved the world once. Remember him on Day 6.
+    </div>
+    <h2 class="sec" style="margin-top:5rem;font-size:clamp(1.8rem,4.4vw,2.8rem)">Calibration <span class="diamond">◆</span> four scenarios</h2>
+    <p class="lede measure note2">The week will not give you time to think. Think now. Choose, and the doctrine answers.</p>
+    <div class="dilemmas" id="dilemmas"></div>
+    <p id="calDone">◆ Calibration complete. The line holds. Proceed to Section VII.</p>
+  </div>
+</section>
+
+<!-- ================= VII. THE WEEK ================= -->
+<section class="brief" id="week">
+  <div class="wrap">
+    <div class="slug"><span class="no">Section VII</span><span class="t">The week — seven days, twenty-one objectives</span></div>
+    <h2 class="sec">The plan. Check them off as you fly.</h2>
+    <div class="weekhead">
+      <div class="ringbox">
+        <svg width="92" height="92" viewBox="0 0 92 92" aria-hidden="true">
+          <circle class="rc" cx="46" cy="46" r="40"></circle>
+          <circle class="rp" id="ringPath" cx="46" cy="46" r="40" stroke-dasharray="251.3" stroke-dashoffset="251.3"></circle>
+        </svg>
+        <div class="rt" id="ringText">0/21</div>
+      </div>
+      <p>This board is yours. It remembers what you've done (on this machine only — even the
+        page keeps your secrets). Ordered by urgency, not difficulty. Each day ends with the
+        one thing you must <em>leave alone</em>.</p>
+    </div>
+    <div class="days" id="days"></div>
+    <div id="weekDone"><b>◆ Twenty-one of twenty-one.</b> The week is done. The papers will argue about you for a year, the courts are about to be very busy, the orbits are clean, and fifty million people are learning their own names again. Section VIII is waiting.</div>
+  </div>
+</section>
+
+<!-- ================= VIII. DAY EIGHT ================= -->
+<section class="brief" id="day8">
+  <div class="wrap">
+    <div class="slug"><span class="no">Section VIII</span><span class="t">Day eight</span></div>
+    <h2 class="sec">Go home. That's the mission too.</h2>
+    <p class="lede measure">Land once more somewhere quiet — a Kansas field will do. Take nothing.
+      Promise nothing. If you did the week right, you leave behind evidence, not dependence:
+      courts with dockets, orbits without shrapnel, wells that run, and the useful rumor that
+      someone was watching — and chose, every single time, not to rule.</p>
+    <p class="lede measure">They survived <b id="daysGone">29,000</b> days without you. They'll
+      manage the ones ahead — better, if you're gone before they learn to wait for you.</p>
+    <div class="notebox">
+      <label for="note">Leave them one sentence — they'll carve it somewhere</label>
+      <textarea id="note" placeholder="Write it here. Shorter is stronger."></textarea>
+      <div class="hint" id="noteHint">Kept only on this machine. Even the page won't remember you elsewhere.</div>
+    </div>
+    <div class="endrule">
+      <p>— end of briefing — fly safe. dodge the satellites. — L.</p>
+      <p>P.S. The coffee is worse now. It costs seven dollars and they photograph it before
+        drinking. Some mysteries even you won't solve in a week.</p>
+    </div>
+  </div>
+</section>
+
+<canvas id="confetti"></canvas>
+
+<script>
+(function(){
+"use strict";
+var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+var store = {
+  get:function(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+
+/* ---------- live clocks ---------- */
+var GONE = Date.UTC(1945,8,2,0,4,0); // Sept 2, 1945 — the surrender signed, the day you left
+function pad(n){return (n<10?"0":"")+n}
+function tickClock(){
+  var ms = Date.now()-GONE;
+  var d = Math.floor(ms/86400000);
+  var y = Math.floor(d/365.2425);
+  var rd = Math.floor(d - y*365.2425);
+  var s = Math.floor(ms/1000)%60, m = Math.floor(ms/60000)%60, h = Math.floor(ms/3600000)%24;
+  var el = document.getElementById("clock");
+  if(el) el.textContent = y+" years, "+rd+" days, "+pad(h)+":"+pad(m)+":"+pad(s);
+  var dg = document.getElementById("daysGone");
+  if(dg) dg.textContent = d.toLocaleString("en-US");
+}
+tickClock(); setInterval(tickClock,1000);
+var now = new Date();
+var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var todayStr = MONTHS[now.getMonth()]+" "+now.getDate()+", "+now.getFullYear();
+document.getElementById("todayDate").textContent = todayStr;
+document.getElementById("mastDate").textContent = "September 2, 1945 → "+todayStr;
+
+/* ---------- data: milestones ---------- */
+var MILESTONES=[
+[1945,"Two flashes end a world war","Hiroshima and Nagasaki. The weapon works. Everyone saw it work."],
+[1946,"The first computer fills a room","ENIAC: thirty tons, 18,000 vacuum tubes, faster than any human. Hold that thought for eighty years."],
+[1947,"India is free","The empires begin to fold. Fifty new flags inside twenty years."],
+[1948,"Humanity writes itself rules","The Universal Declaration of Human Rights. Ink, not steel — but it's theirs, and they'll keep citing it."],
+[1949,"Moscow has the bomb too","Four years of monopoly, over. The standoff begins. It has a name now: the Cold War."],
+[1953,"The secret of life, sketched","DNA is a double helix — Watson, Crick, Franklin. They can read the recipe for themselves now."],
+[1955,"A seamstress keeps her seat","Montgomery, Alabama. Rosa Parks. The second American revolution starts on a city bus."],
+[1957,"A second moon, man-made","Sputnik beeps overhead every 96 minutes. The sky is a race now."],
+[1961,"A human orbits the Earth","Yuri Gagarin, 108 minutes around the world. Same year, a wall goes up through the middle of Berlin."],
+[1962,"Thirteen days from the end","Missiles in Cuba. They walk to the very edge of everything — and step back on their own."],
+[1963,"“I have a dream”","A quarter million march on Washington. A month later, they bury a president."],
+[1967,"A dead man's heart beats again","First human heart transplant, Cape Town. They swap parts now."],
+[1969,"They walked on the Moon","With slide rules, nerve, and 4KB of memory. No cape involved. Let that humble you."],
+[1971,"A computer fits on a fingernail","The microprocessor. The room-sized brain starts shrinking toward every pocket on Earth."],
+[1975,"The last helicopter out of Saigon","Thirty years of war in Vietnam end. Superpowers can lose. Everyone takes notes."],
+[1978,"A baby from a glass dish","Louise Brown, first IVF birth. They've made miracles clinical. Twelve million more will follow."],
+[1980,"Smallpox: eradicated","The disease that killed 300 million people this century is extinct. Their first extinction of an evil."],
+[1983,"One man doesn't press the button","False alarm in a Soviet bunker. Stanislav Petrov waits instead of firing. Remember that name — you'll need it on Day 6."],
+[1986,"The arsenal peaks: 70,000 warheads","Also this year, a reactor called Chernobyl burns through its roof. Progress bites back."],
+[1989,"The Wall comes down","Berlin, bare hands and hammers, live on television. Same year, a physicist proposes a “world wide web.”"],
+[1991,"The Soviet Union signs itself away","The Cold War ends with paperwork, not fire. Nobody — nobody — predicted that."],
+[1994,"The prisoner becomes president","Mandela: 27 years in a cell, then elected. Same year, 800,000 die in Rwanda in 100 days while the world watches. Both are true."],
+[1997,"A machine beats the chess champion","Deep Blue defeats Kasparov. File next to ENIAC under “hold that thought.”"],
+[2001,"Towers fall in New York","Nineteen men with box cutters kill three thousand. The new century's wars will not look like yours."],
+[2003,"The human recipe, fully read","The genome: three billion letters, spelled out. They're learning to edit it, too."],
+[2007,"Every pocket gets a supercomputer","The iPhone. Within fifteen years most of the species is connected to all of it, always. Section V explains."],
+[2012,"The missing particle, found","The Higgs boson. They built a 27-kilometre ring under two countries just to be sure."],
+[2015,"195 nations sign on the climate","Paris. The promise is real. The keeping of it is behind schedule."],
+[2019,"A photograph of a black hole","They imaged the unseeable thing, from this little rock, by linking telescopes into one Earth-sized eye."],
+[2020,"A plague — and a vaccine in 11 months","A pandemic kills millions and empties every street on Earth. The vaccine takes 326 days. Both are records."],
+[2022,"Tanks roll on Kyiv — and machines learn to talk","War returns to Europe. And the computers begin finishing their sentences. Both stories are still running."],
+[2024,"The hottest year ever measured","The thermometer does not negotiate. It hasn't stopped since."],
+[2026,"You're back","Eighty-one years. Keep scrolling — the briefing proper starts now."]
+];
+var ERAS=[[1945,"The Atomic Age"],[1960,"The Space Race"],[1970,"The Limits"],[1980,"The Brink"],[1990,"The Thaw"],[2000,"The Network"],[2010,"The Acceleration"],[2020,"The Reckoning"]];
+
+/* ---------- data: stats over time ---------- */
+var POP=[[1945,2.34],[1950,2.5],[1960,3.02],[1970,3.7],[1980,4.44],[1990,5.32],[2000,6.15],[2010,6.99],[2020,7.84],[2026,8.23]];
+var UN=[[1945,51],[1950,60],[1955,76],[1960,99],[1965,117],[1970,127],[1980,154],[1990,159],[1993,184],[2000,189],[2011,193],[2026,193]];
+var NUKES=[[1945,0.002],[1950,0.3],[1955,3.1],[1960,20.3],[1965,37.7],[1970,38.2],[1975,47.5],[1980,54.7],[1986,70.3],[1990,52],[1995,39],[2000,32.3],[2005,26],[2010,22.6],[2015,15.8],[2020,13.1],[2026,12.1]];
+var NET=[[1945,0],[1989,0],[1990,0.0026],[1995,0.044],[2000,0.413],[2005,1.02],[2010,2.0],[2015,3.2],[2020,4.7],[2026,5.6]];
+function interp(series,x){
+  if(x<=series[0][0])return series[0][1];
+  var last=series[series.length-1];
+  if(x>=last[0])return last[1];
+  for(var i=1;i<series.length;i++){
+    if(x<=series[i][0]){
+      var a=series[i-1],b=series[i],t=(x-a[0])/(b[0]-a[0]);
+      return a[1]+(b[1]-a[1])*t;
+    }
+  }
+  return last[1];
+}
+
+/* ---------- data: palette keyframes ---------- */
+function hx(s){return [parseInt(s.slice(0,2),16),parseInt(s.slice(2,4),16),parseInt(s.slice(4,6),16)]}
+var PK=[
+{y:1945, bg:"E9E2D0",pp:"F6F0DF",ink:"201B12",ink2:"6B6250",acc:"A8231E",rule:"C4B99E"},
+{y:1968, bg:"E7DDC4",pp:"F4EDD8",ink:"221C11",ink2:"6E6450",acc:"B34A18",rule:"C2B592"},
+{y:1984, bg:"DCD9D1",pp:"EFEDE6",ink:"1B1C21",ink2:"5A5D66",acc:"B01E3C",rule:"B9B7AE"},
+{y:2000, bg:"E2E7EC",pp:"F6F8FA",ink:"12171E",ink2:"525E6E",acc:"C81E34",rule:"B7C0CB"},
+{y:2008, bg:"D7DEE9",pp:"EFF3F8",ink:"121822",ink2:"4E586B",acc:"C81E34",rule:"AEB9C9"},
+{y:2013, bg:"6E7A97",pp:"8792AC",ink:"10151F",ink2:"26304A",acc:"D8213A",rule:"5E6A87"},
+{y:2013.9,bg:"5A6787",pp:"66739A",ink:"10151F",ink2:"26304A",acc:"E1A81C",rule:"4E5B7E"},
+{y:2014.4,bg:"4A577B",pp:"3A466A",ink:"EFF3FB",ink2:"BCC6DC",acc:"F0B41D",rule:"44517A"},
+{y:2021, bg:"141B31",pp:"1B2440",ink:"E9EFFA",ink2:"9AA7C4",acc:"F2B417",rule:"2C3757"},
+{y:2026, bg:"0B1122",pp:"151E38",ink:"ECF1FC",ink2:"9FABC8",acc:"F5BB1E",rule:"27324F"}
+];
+PK.forEach(function(k){["bg","pp","ink","ink2","acc","rule"].forEach(function(p){k[p]=hx(k[p])})});
+function lerpC(a,b,t){return [Math.round(a[0]+(b[0]-a[0])*t),Math.round(a[1]+(b[1]-a[1])*t),Math.round(a[2]+(b[2]-a[2])*t)]}
+function paletteAt(y){
+  if(y<=PK[0].y)return PK[0];
+  if(y>=PK[PK.length-1].y)return PK[PK.length-1];
+  for(var i=1;i<PK.length;i++){
+    if(y<=PK[i].y){
+      var a=PK[i-1],b=PK[i],t=(y-a.y)/(b.y-a.y),o={};
+      ["bg","pp","ink","ink2","acc","rule"].forEach(function(p){o[p]=lerpC(a[p],b[p],t)});
+      return o;
+    }
+  }
+  return PK[PK.length-1];
+}
+function css(c){return "rgb("+c[0]+","+c[1]+","+c[2]+")"}
+
+/* ---------- tunnel rail ticks ---------- */
+var rail=document.getElementById("rail");
+var tunnel=document.getElementById("tunnel");
+for(var d=1950;d<=2020;d+=10){
+  (function(dec){
+    var b=document.createElement("button");
+    b.className="tick";
+    b.textContent="’"+String(dec).slice(2);
+    b.setAttribute("aria-label","Jump to "+dec);
+    b.style.left=(( (dec-1945)/(2026-1945) )*100)+"%";
+    b.addEventListener("click",function(){
+      var h=tunnel.offsetHeight-innerHeight;
+      var frac=(dec-1945)/(2026-1945);
+      scrollTo({top:tunnel.offsetTop+frac*h,behavior:reduced?"auto":"smooth"});
+    });
+    rail.appendChild(b);
+  })(d);
+}
+
+/* ---------- tunnel engine ---------- */
+var yearBig=document.getElementById("yearBig"),
+    mHead=document.getElementById("mHead"), mSub=document.getElementById("mSub"),
+    eraName=document.getElementById("eraName"),
+    sPop=document.getElementById("sPop"), sNations=document.getElementById("sNations"),
+    sNukes=document.getElementById("sNukes"), sNet=document.getElementById("sNet"),
+    railDot=document.getElementById("railDot"),
+    halftone=document.getElementById("halftone"), vignette=document.getElementById("vignette"),
+    flight=document.getElementById("flight");
+var root=document.documentElement, body=document.body;
+var lastMi=-1, lastEra="", modern=false;
+function fmtPop(v){return v.toFixed(v<8?1:2)+" billion"}
+function fmtNukes(v){ var n=Math.round(v*1000); return n.toLocaleString("en-US")}
+function fmtNet(v){
+  if(v<=0)return "—";
+  if(v<1)return Math.max(1,Math.round(v*1000))+" million";
+  return v.toFixed(1)+" billion";
+}
+function update(){
+  var doc=document.documentElement;
+  var total=doc.scrollHeight-innerHeight;
+  flight.style.width=(total>0?(scrollY/total)*100:0)+"%";
+
+  var top=tunnel.offsetTop, h=tunnel.offsetHeight-innerHeight;
+  var p=(scrollY-top)/h; p=Math.max(0,Math.min(1,p));
+  var year=1945+p*(2026-1945);
+
+  var pal=paletteAt(year);
+  root.style.setProperty("--bg",css(pal.bg));
+  root.style.setProperty("--pp",css(pal.pp));
+  root.style.setProperty("--ink",css(pal.ink));
+  root.style.setProperty("--ink2",css(pal.ink2));
+  root.style.setProperty("--acc",css(pal.acc));
+  root.style.setProperty("--rule",css(pal.rule));
+  halftone.style.opacity=(0.5*(1-p)).toFixed(3);
+  vignette.style.opacity=Math.max(0,(p-0.75)/0.25*0.9).toFixed(3);
+
+  var m=modern;
+  if(year>=1990&&!modern){body.classList.add("era-modern");modern=true}
+  else if(year<1990&&modern){body.classList.remove("era-modern");modern=false}
+
+  yearBig.textContent=Math.floor(year);
+  sPop.textContent=fmtPop(interp(POP,year));
+  sNations.textContent=Math.round(interp(UN,year));
+  sNukes.textContent=fmtNukes(interp(NUKES,year));
+  sNet.textContent=(year<1990)?"—":fmtNet(interp(NET,year));
+
+  var mi=0;
+  for(var i=0;i<MILESTONES.length;i++){if(MILESTONES[i][0]<=year)mi=i;else break}
+  if(mi!==lastMi){
+    lastMi=mi;
+    mHead.textContent=MILESTONES[mi][1];
+    mSub.textContent=MILESTONES[mi][2];
+    if(!reduced){
+      mHead.classList.remove("flash");mSub.classList.remove("flash");
+      void mHead.offsetWidth;
+      mHead.classList.add("flash");mSub.classList.add("flash");
+    }
+  }
+  var era=ERAS[0][1];
+  for(var e=0;e<ERAS.length;e++){if(ERAS[e][0]<=year)era=ERAS[e][1]}
+  if(era!==lastEra){lastEra=era;eraName.textContent=era}
+  railDot.style.left=(p*100)+"%";
+}
+var raf=null;
+addEventListener("scroll",function(){if(raf)return;raf=requestAnimationFrame(function(){raf=null;update()})},{passive:true});
+addEventListener("resize",update);
+update();
+
+/* ---------- charts ---------- */
+function buildChart(boxId,data,opts){
+  var box=document.getElementById(boxId);
+  var W=640,H=250,L=46,R=14,T=16,B=26;
+  var xs=data.map(function(d){return d[0]}),ys=data.map(function(d){return d[1]});
+  var x0=xs[0],x1=xs[xs.length-1],ymax=Math.max.apply(null,ys)*1.08;
+  function X(x){return L+(x-x0)/(x1-x0)*(W-L-R)}
+  function Y(y){return T+(1-y/ymax)*(H-T-B)}
+  var ns="http://www.w3.org/2000/svg";
+  var svg=document.createElementNS(ns,"svg");
+  svg.setAttribute("viewBox","0 0 "+W+" "+H);
+  svg.setAttribute("role","img");
+  svg.setAttribute("aria-label",opts.label);
+  var g=""; // grid
+  for(var i=1;i<=3;i++){
+    var gy=T+(H-T-B)*i/4;
+    g+='<line x1="'+L+'" y1="'+gy+'" x2="'+(W-R)+'" y2="'+gy+'" stroke="var(--rule)" stroke-width="1" opacity=".6"/>';
+  }
+  var lp="",ap="M"+X(x0)+" "+Y(0);
+  data.forEach(function(d,i){
+    var px=X(d[0]),py=Y(d[1]);
+    lp+=(i?"L":"M")+px.toFixed(1)+" "+py.toFixed(1);
+    ap+="L"+px.toFixed(1)+" "+py.toFixed(1);
+  });
+  ap+="L"+X(x1)+" "+Y(0)+"Z";
+  var peak=data.reduce(function(a,b){return b[1]>a[1]?b:a});
+  var last=data[data.length-1];
+  var html=g
+    +'<line x1="'+L+'" y1="'+Y(0)+'" x2="'+(W-R)+'" y2="'+Y(0)+'" stroke="var(--rule)" stroke-width="1"/>'
+    +'<path d="'+ap+'" fill="'+opts.color+'" opacity=".14"/>'
+    +'<path d="'+lp+'" fill="none" stroke="'+opts.color+'" stroke-width="2" stroke-linejoin="round"/>'
+    +'<circle cx="'+X(last[0])+'" cy="'+Y(last[1])+'" r="4" fill="'+opts.color+'"/>'
+    +'<text x="'+L+'" y="'+(H-6)+'" font-size="11" fill="var(--ink2)" font-family="inherit">'+x0+'</text>'
+    +'<text x="'+(W-R)+'" y="'+(H-6)+'" font-size="11" fill="var(--ink2)" text-anchor="end" font-family="inherit">today</text>'
+    +'<text x="'+(L-8)+'" y="'+(T+10)+'" font-size="11" fill="var(--ink2)" text-anchor="end" font-family="inherit">'+opts.ymaxLabel+'</text>';
+  if(opts.peakLabel && peak[0]!==last[0] && peak[0]!==x0){
+    html+='<text x="'+X(peak[0])+'" y="'+(Y(peak[1])-8)+'" font-size="11" fill="var(--ink)" text-anchor="middle" font-family="inherit" font-weight="bold">'+opts.peakLabel+'</text>';
+  }
+  html+='<text x="'+(X(last[0])-8)+'" y="'+(Y(last[1])-9)+'" font-size="11.5" fill="var(--ink)" text-anchor="end" font-family="inherit" font-weight="bold">'+opts.lastLabel+'</text>';
+  html+='<line id="'+boxId+'x" x1="0" y1="'+T+'" x2="0" y2="'+Y(0)+'" stroke="var(--ink2)" stroke-width="1" stroke-dasharray="3 3" opacity="0"/>';
+  svg.innerHTML=html;
+  box.appendChild(svg);
+  var tip=document.createElement("div");tip.className="tip";box.appendChild(tip);
+  var cross=svg.querySelector("#"+boxId+"x");
+  function onMove(ev){
+    var r=svg.getBoundingClientRect();
+    var cx=(ev.touches?ev.touches[0].clientX:ev.clientX)-r.left;
+    var fx=cx/r.width*W;
+    if(fx<L||fx>W-R){onLeave();return}
+    var yr=x0+(fx-L)/(W-L-R)*(x1-x0);
+    var best=data[0],bd=1e9;
+    data.forEach(function(d){var dd=Math.abs(d[0]-yr);if(dd<bd){bd=dd;best=d}});
+    var px=X(best[0]);
+    cross.setAttribute("x1",px);cross.setAttribute("x2",px);cross.setAttribute("opacity",".7");
+    var br=box.getBoundingClientRect();
+    var sx=r.left-br.left+px/W*r.width;
+    var sy=r.top-br.top+Y(best[1])/H*r.height;
+    tip.style.left=sx+"px";tip.style.top=sy+"px";
+    tip.textContent=best[0]+" — "+opts.fmt(best[1]);
+    tip.style.opacity="1";
+  }
+  function onLeave(){tip.style.opacity="0";cross.setAttribute("opacity","0")}
+  svg.addEventListener("mousemove",onMove);
+  svg.addEventListener("mouseleave",onLeave);
+  svg.addEventListener("touchstart",onMove,{passive:true});
+  svg.addEventListener("touchmove",onMove,{passive:true});
+  svg.addEventListener("touchend",onLeave);
+}
+buildChart("chartPoverty",
+  [[1950,54],[1960,50],[1970,47],[1981,42],[1990,38],[2000,29],[2010,16],[2019,8.4],[2026,8.5]],
+  {color:"#F2B417",label:"Share of humanity in extreme poverty, 1950 to today, falling from about 54 percent to about 8.5 percent",
+   ymaxLabel:"60%",lastLabel:"8.5%",fmt:function(v){return v.toFixed(1)+"% of humanity"}});
+buildChart("chartNukes",
+  NUKES,
+  {color:"#F0556A",label:"Global nuclear warheads, 1945 to today: two, rising to about seventy thousand in 1986, declining to about twelve thousand",
+   ymaxLabel:"70k",lastLabel:"12,100",peakLabel:"70,300 — 1986",fmt:function(v){return Math.round(v*1000).toLocaleString("en-US")+" warheads"}});
+
+/* ---------- glossary cards ---------- */
+var GLOSS=[
+["The Internet","A telegraph wired into every home, library and pocket — and it answers back.","5.6 billion people connected to one shared machine: money, mail, maps, medicine, gossip. For your week: assume everything you do is filmed from nine angles and seen everywhere before you land."],
+["Smartphone","A radio, camera, newspaper, map, mailbox and library, in one deck of cards.","Most of the species carries one at all times. For your week: you will be photographed before you finish the rescue. Smile or don't; just don't explain twice."],
+["Satellites","Ten thousand artificial stars, each with a job.","Navigation, weather, phones, spies — civilization quietly runs on them. For your week: Day 3's debris sweep. Fly the corridors. Clip nothing."],
+["Artificial Intelligence","ENIAC's grandchildren learned to talk back.","Machines now write, argue, diagnose and design. Nobody is sure where it goes; the humans are mid-argument about it. For your week: not your call. It's the one new power you leave entirely in their hands."],
+["Social Media","A town square the size of the species, with no closing time.","Rumor now moves at lightspeed and outruns every correction. For your week: one clear sentence, said once, on the record. The square will do the rest whether you like it or not."],
+["mRNA Vaccines","Medicine they can print like a newspaper edition.","Designed in days against a brand-new plague, proven in months, millions saved. For your week: standing proof they can out-engineer catastrophe without you. Reread Section III as needed."],
+["Drones","A pilotless warplane the size of a crow — or a hawk that delivers medicine.","Both exist, both fly daily. For your week: the armed ones circling civilians are fair game on Day 4 — hardware only, always hardware only."],
+["Container Ship","A standardized steel box that quietly rebuilt the world economy.","Ninety percent of everything crosses the sea in stacked boxes. For your week: when one wedges sideways in a canal, the whole planet notices in a day. Feel free to unwedge."]
+];
+var cardsEl=document.getElementById("cards");
+GLOSS.forEach(function(gd){
+  var b=document.createElement("button");
+  b.className="fcard";b.setAttribute("aria-pressed","false");
+  b.innerHTML='<span class="inner">'
+    +'<span class="face front"><span class="tag">In your terms</span><span class="term">'+gd[0]+'</span><p>'+gd[1]+'</p><span class="flipcue">tap to decode ◆</span></span>'
+    +'<span class="face back"><span class="tag">'+gd[0]+' — now</span><p style="margin-top:0">'+gd[2]+'</p><span class="flipcue">tap to flip back</span></span>'
+    +'</span>';
+  b.addEventListener("click",function(){
+    b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true");
+  });
+  cardsEl.appendChild(b);
+});
+
+/* ---------- dilemmas ---------- */
+var DILS=[
+{q:"Scenario one",scen:"A warlord's thumb rests on a detonator wired to a school. You are close enough to do anything.",
+ opts:["End him — one life against three hundred","Break the hand before it moves"],right:1,
+ verdict:"The hand. You are faster than a nerve impulse; being faster than a moral shortcut is the actual job. Rule I holds even at speed — especially at speed."},
+{q:"Scenario two",scen:"A dictator dines in his palace. Upstream, a failing dam leans over two hundred thousand of his people.",
+ opts:["The palace — end the regime at the source","The dam — hold it until they're clear"],right:1,
+ verdict:"The dam. You are not here to edit governments; you are here because water is heavy and you happen to be free. Rules II and V. The regime is their problem, and they are better at solving those than you've been told."},
+{q:"Scenario three",scen:"A president offers you a uniform and a target list: end their war in one afternoon, as their soldier.",
+ opts:["Accept — fastest end to the killing","Refuse — shield hospitals and corridors on your own terms"],right:1,
+ verdict:"Refuse. A war ended by your fist restarts the day you leave — with you as its excuse. Rule II. Shield the innocent on every side; the treaty is theirs to sign."},
+{q:"Scenario four",scen:"You catch the trafficker who sold ten thousand children. He weeps and begs. A crowd gathers. Cameras roll.",
+ opts:["Step aside — let the crowd decide","The Hague, alive, with his ledger stapled to him"],right:1,
+ verdict:"The court. No mercy means no bargain, no head start, no quiet retirement — and still a courtroom at the end. Rule IV. Make evidence, never martyrs."}
+];
+var dilsEl=document.getElementById("dilemmas");
+var dilState=store.get("sm_dilemmas",{});
+DILS.forEach(function(dd,di){
+  var card=document.createElement("div");card.className="dil";
+  var oh="";
+  dd.opts.forEach(function(o,oi){oh+='<button class="opt" data-o="'+oi+'">'+o+"</button>"});
+  card.innerHTML='<div class="dq">'+dd.q+" ◆ choose</div>"
+    +'<div class="scen">'+dd.scen+"</div>"
+    +'<div class="opts">'+oh+"</div>"
+    +'<div class="verdict"><span class="vtag">The doctrine answers</span>'+dd.verdict
+    +'<br><button class="redo">reconsider</button></div>';
+  function apply(oi){
+    card.classList.add("answered");
+    card.querySelectorAll(".opt").forEach(function(ob){ob.classList.toggle("chosen",+ob.dataset.o===oi)});
+    checkCal();
+  }
+  card.querySelectorAll(".opt").forEach(function(ob){
+    ob.addEventListener("click",function(){
+      dilState[di]=+ob.dataset.o;store.set("sm_dilemmas",dilState);apply(+ob.dataset.o);
+    });
+  });
+  card.querySelector(".redo").addEventListener("click",function(){
+    delete dilState[di];store.set("sm_dilemmas",dilState);
+    card.classList.remove("answered");
+    card.querySelectorAll(".opt").forEach(function(ob){ob.classList.remove("chosen")});
+    checkCal();
+  });
+  dilsEl.appendChild(card);
+  if(dilState[di]!==undefined)apply(dilState[di]);
+});
+function checkCal(){
+  var done=DILS.every(function(_,i){return dilState[i]!==undefined});
+  document.getElementById("calDone").style.display=done?"block":"none";
+}
+checkCal();
+
+/* ---------- the week ---------- */
+var WEEK=[
+{t:"The Backlog",dl:"The mayday list, oldest first.",objs:[
+ "Clear every active search-and-rescue on Earth: quake rubble, missing boats, lost climbers — the open maydays no one else can reach.",
+ "Carry the stranded out: flood roofs, ice floes, villages cut off by war and washed-out roads.",
+ "Find the missing whose families still wait — and bring answers home, whatever the answers are."],
+ leave:"The rebuilding. Rubble they can move themselves; grief needs neighbors, not gods."},
+{t:"The Water",dl:"Thirst is the oldest emergency, and today's largest.",objs:[
+ "Run water into every famine corridor — forty thousand tons a day is a warm-up at your speed.",
+ "Recharge the dead wells; cut the channels engineers have only ever drawn.",
+ "Walk food past every blockade on Earth. Carry bread, not flags."],
+ leave:"Prices, farms, land reform. Hunger's politics are theirs to fix, and slower than a week."},
+{t:"The Unreachable",dl:"Do what physics forbids them.",objs:[
+ "Sweep the orbital debris — thirty thousand tracked pieces threatening the satellites everything runs on.",
+ "Seal the leaking wells, the methane vents, the drowned reactors no human can approach and survive.",
+ "Raise the deep wrecks that hold answers: flight recorders, lost crews, closure."],
+ leave:"The working satellites — even the ugly ones. Spying is an argument they need to have with each other."},
+{t:"The Ledger",dl:"No mercy means no rest. It does not mean no trial.",objs:[
+ "Open the hidden places — the camps, the mass graves, the black sites. Photograph everything. Hand it to courts and to the press, same hour.",
+ "Deliver the indicted to The Hague: alive, unbruised, and on the record.",
+ "Bend the artillery and ground the bombers of the ones shelling civilians — hardware only, every time."],
+ leave:"Verdicts. You deliver them; you never sentence them. That courtroom is the whole victory."},
+{t:"The Chains",dl:"Fifty million people are property today. Today it ends badly for the owners.",objs:[
+ "Break the trafficking routes in one night — every ship, truck and compound on the ledger you built yesterday.",
+ "Carry the freed somewhere warm and lit, where people are waiting with names, not numbers.",
+ "Deliver the owners to judges with the evidence stapled to them."],
+ leave:"The poverty that feeds it. That war is theirs, and it is measured in decades, not days."},
+{t:"The Deterrent",dl:"Twelve thousand warheads. The hardest day. Think of Petrov.",objs:[
+ "Verify every stockpile on Earth and publish the true count — secrecy is the fuel of the standoff.",
+ "Disable the hair-triggers and dead-man systems that could end them by accident. Accident only; the choice stays theirs.",
+ "Visit each capital that holds the fire. One sentence each: “I leave in two days. This stays yours. Choose well.”"],
+ leave:"The arsenals themselves. A world disarmed by a god rearms the day he leaves — and learns nothing."},
+{t:"The Witness",dl:"The small saves. The long goodbye.",objs:[
+ "A children's hospital in every timezone. No cameras invited. Sit. Listen. Lift someone gently.",
+ "Fly the mail: every letter addressed to you, read. A few hundred answered by hand.",
+ "One lap of the planet at dusk, low and slow, where everyone can see you go — so no one can claim you're still hiding here."],
+ leave:"Promises to return. Hope that waits on the sky stops building ladders."}
+];
+var daysEl=document.getElementById("days");
+var wkState=store.get("sm_week",{});
+var TOTAL=0;
+WEEK.forEach(function(dd){TOTAL+=dd.objs.length});
+WEEK.forEach(function(dd,di){
+  var card=document.createElement("div");card.className="day";
+  var oh="";
+  dd.objs.forEach(function(o,oi){
+    var id="obj-"+di+"-"+oi;
+    oh+='<div class="obj"><input type="checkbox" id="'+id+'" data-k="'+di+"-"+oi+'"'
+      +(wkState[di+"-"+oi]?" checked":"")+'><label for="'+id+'">'+o+"</label></div>";
+  });
+  card.innerHTML='<header><span class="dn">Day '+(di+1)+" of 7</span><h3>"+dd.t+"</h3></header>"
+    +'<div class="dl">'+dd.dl+"</div>"
+    +'<div class="objs">'+oh+"</div>"
+    +'<div class="leave"><b>Leave alone</b>'+dd.leave+"</div>";
+  daysEl.appendChild(card);
+});
+var ringPath=document.getElementById("ringPath"),ringText=document.getElementById("ringText");
+var CIRC=2*Math.PI*40;
+var celebrated=store.get("sm_celebrated",false);
+function updateWeek(){
+  var n=0;for(var k in wkState){if(wkState[k])n++}
+  ringText.textContent=n+"/"+TOTAL;
+  ringPath.setAttribute("stroke-dashoffset",(CIRC*(1-n/TOTAL)).toFixed(1));
+  var done=n===TOTAL;
+  document.getElementById("weekDone").style.display=done?"block":"none";
+  if(done&&!celebrated){celebrated=true;store.set("sm_celebrated",true);if(!reduced)confetti()}
+  if(!done&&celebrated){celebrated=false;store.set("sm_celebrated",false)}
+}
+daysEl.addEventListener("change",function(ev){
+  var t=ev.target;
+  if(t&&t.dataset&&t.dataset.k){
+    wkState[t.dataset.k]=t.checked;store.set("sm_week",wkState);updateWeek();
+  }
+});
+updateWeek();
+
+/* ---------- confetti ---------- */
+function confetti(){
+  var cv=document.getElementById("confetti"),cx=cv.getContext("2d");
+  cv.width=innerWidth;cv.height=innerHeight;
+  var cols=["#F2B417","#F0556A","#6E9BFF","#ECF1FC"];
+  var ps=[];
+  for(var i=0;i<120;i++){
+    ps.push({x:innerWidth/2+(Math.random()-0.5)*200,y:innerHeight*0.35,
+      vx:(Math.random()-0.5)*9,vy:-4-Math.random()*7,
+      w:4+Math.random()*5,h:7+Math.random()*6,
+      r:Math.random()*Math.PI,vr:(Math.random()-0.5)*0.3,
+      c:cols[i%cols.length],life:110+Math.random()*50});
+  }
+  function step(){
+    cx.clearRect(0,0,cv.width,cv.height);
+    var alive=false;
+    ps.forEach(function(pp){
+      if(pp.life<=0)return;alive=true;
+      pp.life--;pp.x+=pp.vx;pp.y+=pp.vy;pp.vy+=0.22;pp.r+=pp.vr;
+      cx.save();cx.translate(pp.x,pp.y);cx.rotate(pp.r);
+      cx.globalAlpha=Math.max(0,Math.min(1,pp.life/60));
+      cx.fillStyle=pp.c;cx.fillRect(-pp.w/2,-pp.h/2,pp.w,pp.h);cx.restore();
+    });
+    if(alive)requestAnimationFrame(step);
+    else cx.clearRect(0,0,cv.width,cv.height);
+  }
+  step();
+}
+
+/* ---------- count-up tiles ---------- */
+function fmtTile(v,el){
+  var s=el.dataset.suffix||"",p=el.dataset.prefix||"";
+  var target=parseFloat(el.dataset.count);
+  var txt;
+  if(target>=1000)txt=Math.round(v).toLocaleString("en-US");
+  else if(target%1!==0)txt=v.toFixed(1);
+  else txt=Math.round(v).toString();
+  return p+txt+s;
+}
+var tiles=document.querySelectorAll("[data-count]");
+var seen=new WeakSet();
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if(!en.isIntersecting||seen.has(en.target))return;
+    seen.add(en.target);
+    var el=en.target,target=parseFloat(el.dataset.count);
+    if(reduced){el.textContent=fmtTile(target,el);return}
+    var t0=null;
+    function stepUp(ts){
+      if(!t0)t0=ts;
+      var t=Math.min(1,(ts-t0)/1100);
+      var e=1-Math.pow(1-t,3);
+      el.textContent=fmtTile(target*e,el);
+      if(t<1)requestAnimationFrame(stepUp);
+    }
+    requestAnimationFrame(stepUp);
+  });
+},{threshold:0.5});
+tiles.forEach(function(t){io.observe(t)});
+
+/* ---------- live population ---------- */
+var popEl=document.getElementById("livePop");
+var POP_BASE=8206000000, POP_EPOCH=Date.UTC(2026,0,1), POP_RATE=2.22;
+function tickPop(){
+  var v=Math.floor(POP_BASE+(Date.now()-POP_EPOCH)/1000*POP_RATE);
+  popEl.textContent=v.toLocaleString("en-US");
+}
+tickPop();setInterval(tickPop,450);
+
+/* ---------- the note ---------- */
+var note=document.getElementById("note"),noteHint=document.getElementById("noteHint");
+note.value=store.get("sm_note","");
+var hintT=null;
+note.addEventListener("input",function(){
+  store.set("sm_note",note.value);
+  noteHint.textContent="Saved. Kept only on this machine — even the page won't remember you elsewhere.";
+  clearTimeout(hintT);
+  hintT=setTimeout(function(){noteHint.textContent="Kept only on this machine. Even the page won't remember you elsewhere."},1600);
+});
+})();
+</script>
+
+</body>
+</html>
